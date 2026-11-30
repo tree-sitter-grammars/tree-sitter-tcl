@@ -58,3 +58,40 @@ if {1} {
     (expr
       (number))
     (braced_word)))
+
+================================================================================
+Multiline braced condition with indented blank lines
+================================================================================
+
+if {
+  ($v > 0 &&
+    
+   $v < 10)
+    
+  || $v == 20
+} {
+  helper
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if
+    (expr (binop_expr
+      (binop_expr
+        (binop_expr (variable_substitution (id)) (number))
+        (binop_expr (variable_substitution (id)) (number)))
+      (binop_expr (variable_substitution (id)) (number))))
+    (braced_word (command (simple_word)))))
+
+================================================================================
+Newline before conditional body
+:error
+================================================================================
+
+if $v
+{ other }
+
+--------------------------------------------------------------------------------
+
+(ERROR)

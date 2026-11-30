@@ -207,3 +207,34 @@ foo bar\;baz
       (simple_word)
       (escaped_character)
       (simple_word))))
+
+================================================================================
+Leading terminators in braced blocks and multi-command substitutions
+================================================================================
+
+if {$v} { ; # comment
+  helper
+}
+set out [setup; compute $v]
+set cont [helper alpha beta\
+  ]
+set empty []
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if
+    (expr (variable_substitution (id)))
+    (braced_word
+      (comment)
+      (command (simple_word))))
+  (set (id)
+    (command_substitution
+      (command (simple_word))
+      (command (simple_word) (word_list (variable_substitution (id))))))
+  (set (id)
+    (command_substitution
+      (command (simple_word)
+        (word_list (simple_word) (simple_word)))))
+  (set (id)
+    (command_substitution)))
