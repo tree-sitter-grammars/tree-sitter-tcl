@@ -105,3 +105,21 @@ puts prefix$items(first)suffix
         (array_index
           (simple_word)))
       (simple_word))))
+
+================================================================================
+Newlines inside an array index
+================================================================================
+
+puts $items(
+key
+)
+
+--------------------------------------------------------------------------------
+(source_file
+  (command
+    (simple_word)
+    (word_list
+    (variable_substitution
+      (id)
+      (array_index
+        (simple_word))))))

@@ -18,9 +18,10 @@ const PREC = {
 };
 
 const nlTok = (op, p = 0) => alias(
-  token(prec(p, seq(optional(/(\r?\n[ \t\r\f\v]*)+/), op))),
+  token(prec(p, seq(optional(/(?:\\\r?\n|\r?\n[ \t\r\f\v]*)+/), op))),
   op,
 );
+const opTok = (op, p = 0) => alias(token(prec(p, op)), op);
 const nlChoice = (ops, p = 0) =>
   ops.length === 1 ? nlTok(ops[0], p) : choice(...ops.map(op => nlTok(op, p)));
 
@@ -199,7 +200,11 @@ module.exports = grammar({
       repeat(seq($._ns_delim, $._ident_imm)),
     ),
 
-    array_index: $ => seq(token.immediate('('), $._word_with_substitutions, ')'),
+    array_index: $ => seq(
+      token.immediate('('),
+      repeat(choice($._nl, $._word_with_substitutions)),
+      ')',
+    ),
 
     variable_substitution: $ => seq(
       choice(
@@ -252,8 +257,13 @@ module.exports = grammar({
       field('name', $.simple_word),
       seq(
         '{',
+        optional($._nl),
         field('name', $.simple_word),
-        optional(field('default', $._argument_word)),
+        optional(seq(
+          optional($._nl),
+          field('default', $._argument_word),
+        )),
+        optional($._nl),
         '}',
       ),
     ),
@@ -270,7 +280,7 @@ module.exports = grammar({
       /[Ff][Aa][Ll][Ss][Ee]/,
     )),
 
-    _expr_atom_no_brace: $ => choice(
+    _braced_expr_atom_no_brace: $ => choice(
       // As a numeric value, either integer or floating-point.
       $.number,
 
@@ -303,7 +313,7 @@ module.exports = grammar({
       $.ternary_expr,
       $.escaped_character,
       seq('(', optional($._nl), $._expr, nlTok(')')),
-      $._expr_atom_no_brace,
+      $._braced_expr_atom_no_brace,
 
       // As a string enclosed in braces. The characters between the open
       // brace and matching close brace will be used as the operand without
@@ -314,6 +324,69 @@ module.exports = grammar({
     expr: $ => choice(
       seq('{', optional($._nl), $._expr, optional($._nl), '}'),
       $._expr_atom_no_brace,
+    ),
+
+    _expr_atom_no_brace: $ => choice(
+      $.number,
+      $._boolean,
+      seq($.simple_word, '(', $._single_line_expr, ')'),
+      $.command_substitution,
+      $.quoted_word,
+      $.variable_substitution,
+    ),
+
+    _single_line_expr: $ => choice(
+      $._single_line_unary_expr,
+      $._single_line_binop_expr,
+      $._single_line_ternary_expr,
+      $.escaped_character,
+      seq('(', $._single_line_expr, ')'),
+      $._single_line_expr_atom_no_brace,
+      $.braced_word_simple,
+    ),
+
+    _single_line_expr_atom_no_brace: $ => choice(
+      $.number,
+      $._boolean,
+      seq($.simple_word, '(', $._single_line_expr, ')'),
+      $.command_substitution,
+      $.quoted_word,
+      $.variable_substitution,
+    ),
+
+    _single_line_unary_expr: $ => alias(
+      prec.left(PREC.unary, seq(
+        choice(opTok('-'), opTok('+'), opTok('~'), opTok('!')),
+        $._single_line_expr,
+      )),
+      $.unary_expr,
+    ),
+
+    _single_line_binop_expr: $ => alias(choice(
+      prec.left(PREC.exp, seq($._single_line_expr, opTok('**'), $._single_line_expr)),
+      prec.left(PREC.muldiv, seq($._single_line_expr, choice(opTok('/'), opTok('*'), opTok('%')), $._single_line_expr)),
+      prec.left(PREC.addsub, seq($._single_line_expr, choice(opTok('+'), opTok('-')), $._single_line_expr)),
+      prec.left(PREC.shift, seq($._single_line_expr, choice(opTok('<<'), opTok('>>')), $._single_line_expr)),
+      prec.left(PREC.compare, seq($._single_line_expr, choice(opTok('>'), opTok('<'), opTok('>='), opTok('<=')), $._single_line_expr)),
+      prec.left(PREC.equal_bool, seq($._single_line_expr, choice(opTok('=='), opTok('!=')), $._single_line_expr)),
+      prec.left(PREC.equal_string, seq($._single_line_expr, choice(opTok('eq', 1), opTok('ne', 1)), $._single_line_expr)),
+      prec.left(PREC.contain, seq($._single_line_expr, choice(opTok('in', 1), opTok('ni', 1)), $._single_line_expr)),
+      prec.left(PREC.and_bit, seq($._single_line_expr, opTok('&'), $._single_line_expr)),
+      prec.left(PREC.xor_bit, seq($._single_line_expr, opTok('^'), $._single_line_expr)),
+      prec.left(PREC.or_bit, seq($._single_line_expr, opTok('|'), $._single_line_expr)),
+      prec.left(PREC.and_logical, seq($._single_line_expr, opTok('&&'), $._single_line_expr)),
+      prec.left(PREC.or_logical, seq($._single_line_expr, opTok('||'), $._single_line_expr)),
+    ), $.binop_expr),
+
+    _single_line_ternary_expr: $ => alias(
+      prec.left(PREC.ternary, seq(
+        $._single_line_expr,
+        opTok('?'),
+        $._single_line_expr,
+        opTok(':'),
+        $._single_line_expr,
+      )),
+      $.ternary_expr,
     ),
 
     unary_expr: $ => prec.left(PREC.unary, seq(
