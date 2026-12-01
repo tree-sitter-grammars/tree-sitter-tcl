@@ -204,7 +204,13 @@ module.exports = grammar({
       repeat(seq($._ns_delim, $._ident_imm)),
     ),
 
-    array_index: $ => prec(1, seq(token.immediate('('), $._word_with_substitutions, ')')),
+    array_index: $ => prec(1, seq(token.immediate('('), $._array_index_content, ')')),
+
+    _array_index_content: $ => interleaved1(choice(
+      $._word_simple_part,
+      $._unquoted_braces,
+      alias(token(prec(1, /[^$\\\[\]{}()]+/)), $.simple_word),
+    ), $._concat),
 
     variable_substitution: $ => choice(
       prec.right(seq('$', alias($._id_immediate, $.id), optional($.array_index))),
@@ -381,14 +387,13 @@ module.exports = grammar({
         $.command_substitution,
         $.escaped_character,
         '$',
-        ']',
       )),
       '"',
     ),
 
     escaped_character: _ => /\\./,
 
-    _quoted_word_content: _ => token(prec(-1, /[^$\\\[\]"]+/)),
+    _quoted_word_content: _ => token(prec(-1, /[^$\\\["]+/)),
 
     command_substitution: $ => seq('[', $._command, ']'),
 

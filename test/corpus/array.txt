@@ -67,6 +67,7 @@ puts $items(first)
 set value $items($key)
 regsub x $items([list first]) y
 puts prefix$items(first)suffix
+puts $items("a b")
 
 --------------------------------------------------------------------------------
 
@@ -104,4 +105,11 @@ puts prefix$items(first)suffix
         (id)
         (array_index
           (simple_word)))
-      (simple_word))))
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word))))))

@@ -968,7 +968,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "_word_with_substitutions"
+            "name": "_array_index_content"
           },
           {
             "type": "STRING",
@@ -976,6 +976,81 @@
           }
         ]
       }
+    },
+    "_array_index_content": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_word_simple_part"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_unquoted_braces"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PREC",
+                  "value": 1,
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[^$\\\\\\[\\]{}()]+"
+                  }
+                }
+              },
+              "named": true,
+              "value": "simple_word"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_concat"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_word_simple_part"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_unquoted_braces"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "TOKEN",
+                      "content": {
+                        "type": "PREC",
+                        "value": 1,
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "[^$\\\\\\[\\]{}()]+"
+                        }
+                      }
+                    },
+                    "named": true,
+                    "value": "simple_word"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     "variable_substitution": {
       "type": "CHOICE",
@@ -2107,10 +2182,6 @@
               {
                 "type": "STRING",
                 "value": "$"
-              },
-              {
-                "type": "STRING",
-                "value": "]"
               }
             ]
           }
@@ -2132,7 +2203,7 @@
         "value": -1,
         "content": {
           "type": "PATTERN",
-          "value": "[^$\\\\\\[\\]\"]+"
+          "value": "[^$\\\\\\[\"]+"
         }
       }
     },
