@@ -35,9 +35,20 @@ Newline inside a braced procedure argument default
 
 proc p {{a
 1}} {}
+proc q {{
+b
+2
+}} {}
 
 --------------------------------------------------------------------------------
 (source_file
+  (procedure
+    (simple_word)
+    (arguments
+      (argument
+        (simple_word)
+        (simple_word)))
+    (braced_word))
   (procedure
     (simple_word)
     (arguments
