@@ -61,15 +61,15 @@
       "required": false,
       "types": [
         {
+          "type": "array_index",
+          "named": true
+        },
+        {
           "type": "command_substitution",
           "named": true
         },
         {
           "type": "escaped_character",
-          "named": true
-        },
-        {
-          "type": "quoted_word",
           "named": true
         },
         {
@@ -290,7 +290,7 @@
             "named": true
           },
           {
-            "type": "braced_word",
+            "type": "braced_word_simple",
             "named": true
           },
           {

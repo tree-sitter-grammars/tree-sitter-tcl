@@ -18,6 +18,11 @@ set flag2 false
 set greeting "Hello, World!"
 #             ^ string
 
+puts "a]b [list x]"
+#      ^ string
+#         ^ punctuation.delimiter
+#                ^ punctuation.delimiter
+
 # Test a braced string literal
 set block {"This is a braced string"}
 #           ^ string
