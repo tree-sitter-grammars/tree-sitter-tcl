@@ -7,6 +7,9 @@
 
 A Tree-sitter parser for Tcl files.
 
+Run native Tcl corpus assertions with `npm run test:tcl` (Tcl 8.6).
+See [runtime coverage](docs/runtime-coverage.md).
+
 ## References
 
 - [Tcl Language](https://www.tcl-lang.org/about/language.html)

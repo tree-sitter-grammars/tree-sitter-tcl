@@ -10,6 +10,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  runtime:
+    name: Native Tcl runtime
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tcl 8.6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tcl8.6
+      - run: tclsh8.6 test/runtime/all.tcl
+
   parser:
     name: Parser (${{matrix.os}})
     runs-on: ${{matrix.os}}

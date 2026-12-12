@@ -33,6 +33,7 @@
     "prestart": "tree-sitter build --wasm",
     "start": "tree-sitter playground",
     "test": "node --test bindings/node/*_test.js",
+    "test:tcl": "tclsh test/runtime/all.tcl",
     "lint": "eslint .",
     "prebuildify": "prebuildify --napi --strip"
   },
