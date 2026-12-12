@@ -58,3 +58,118 @@ if {1} {
     (expr
       (number))
     (braced_word)))
+
+================================================================================
+Else body without the optional else keyword
+================================================================================
+
+if {$v} { helper } { other }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if
+    (expr
+      (variable_substitution
+        (id)))
+    (braced_word
+      (command
+        (simple_word)))
+    (else
+      (braced_word
+        (command
+          (simple_word))))))
+
+================================================================================
+Newline and semicolon end a conditional before the next command
+================================================================================
+
+if {$v} { helper }
+{other}
+if {$v} { helper }; {other}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if
+    (expr (variable_substitution (id)))
+    (braced_word (command (simple_word))))
+  (command (braced_word_simple))
+  (if
+    (expr (variable_substitution (id)))
+    (braced_word (command (simple_word))))
+  (command (braced_word_simple)))
+
+================================================================================
+Unbraced unary conditions
+================================================================================
+
+if ![helper] { followup }
+if !$v { followup }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if (expr (unary_expr (command_substitution (command (simple_word)))))
+    (braced_word (command (simple_word))))
+  (if (expr (unary_expr (variable_substitution (id))))
+    (braced_word (command (simple_word)))))
+
+================================================================================
+Parenthesized conditions and optional then keyword
+================================================================================
+
+if ([check $v]) then {
+  helper
+} elseif ($v>0) then {
+  other
+}
+if {
+  ($v > 0 &&
+
+   $v < 10)
+
+  || $v == 20
+} then {
+  helper
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if
+    (expr (command_substitution (command (simple_word) (word_list (variable_substitution (id))))))
+    (braced_word (command (simple_word)))
+    (elseif
+      (expr (binop_expr (variable_substitution (id)) (number)))
+      (braced_word (command (simple_word)))))
+  (if
+    (expr (binop_expr
+      (binop_expr
+        (binop_expr (variable_substitution (id)) (number))
+        (binop_expr (variable_substitution (id)) (number)))
+      (binop_expr (variable_substitution (id)) (number))))
+    (braced_word (command (simple_word)))))
+
+================================================================================
+Spaced unbraced parenthesized condition
+:error
+================================================================================
+
+if ($v > 0) then { other }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Newline before conditional body
+:error
+================================================================================
+
+if !$v
+{ other }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
