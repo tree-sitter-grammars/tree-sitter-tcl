@@ -6,9 +6,13 @@
       "camelcase": "Tcl",
       "title": "Tcl",
       "scope": "source.tcl",
-      "file-types": ["tk", "tcl", "tm"],
-      "injection-regex": "^tcl$",
+      "file-types": [
+        "tk",
+        "tcl",
+        "tm"
+      ],
       "highlights": "queries/tcl/highlights.scm",
+      "injection-regex": "^tcl$",
       "class-name": "TreeSitterTcl"
     }
   ],
@@ -29,6 +33,7 @@
   "bindings": {
     "c": true,
     "go": true,
+    "java": false,
     "node": true,
     "python": true,
     "rust": true,

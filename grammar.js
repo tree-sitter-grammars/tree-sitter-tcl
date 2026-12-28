@@ -19,7 +19,7 @@ const PREC = {
 
 const interleaved1 = (rule, delim) => seq(rule, repeat(seq(delim, rule)));
 
-module.exports = grammar({
+export default grammar({
   name: 'tcl',
 
   word: $ => $.simple_word,
