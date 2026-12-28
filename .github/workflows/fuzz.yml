@@ -1,19 +1,27 @@
-name: Fuzz
+name: Fuzz parser
 
 on:
   push:
     branches: [main]
     paths:
+      - grammar.js
       - src/scanner.c
-      - .github/workflows/fuzz.yml
   pull_request:
     paths:
+      - grammar.js
       - src/scanner.c
-      - .github/workflows/fuzz.yml
+
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: true
 
 jobs:
   fuzz:
+    name: Parser fuzzing
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: tree-sitter/fuzz-action@v4
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Run fuzzer
+        uses: tree-sitter/fuzz-action@v4
