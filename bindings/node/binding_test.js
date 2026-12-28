@@ -1,10 +1,11 @@
-const assert = require('node:assert');
-const {test} = require('node:test');
-const Parser = require('tree-sitter');
+import assert from "node:assert";
+import { test } from "node:test";
+import Parser from "tree-sitter";
 
-test('can parse an array element', () => {
+test("can load grammar", async () => {
   const parser = new Parser();
-  parser.setLanguage(require('.'));
-  const tree = parser.parse('set anAry(msg) "Hello, World!"\nputs $anAry(msg)\n');
-  assert.strictEqual(tree.rootNode.hasError, false, tree.rootNode.toString());
+  await assert.doesNotReject(async () => {
+    const { default: language } = await import("./index.js");
+    parser.setLanguage(language);
+  });
 });

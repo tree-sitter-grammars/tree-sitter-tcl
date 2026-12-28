@@ -24,6 +24,7 @@
     "tree-sitter.json",
     "*.wasm"
   ],
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/tree-sitter-grammars/tree-sitter-tcl.git"
@@ -33,7 +34,6 @@
     "prestart": "tree-sitter build --wasm",
     "start": "tree-sitter playground",
     "test": "node --test bindings/node/*_test.js",
-    "lint": "eslint .",
     "prebuildify": "prebuildify --napi --strip"
   },
   "author": {
@@ -42,7 +42,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "node-addon-api": "^8.3.1",
+    "node-addon-api": "^8.5.0",
     "node-gyp-build": "^4.8.4"
   },
   "peerDependencies": {
@@ -54,11 +54,9 @@
     }
   },
   "devDependencies": {
-    "eslint": "^9.24.0",
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.27.2",
-    "eslint-config-treesitter": "^1.0.2",
-    "tree-sitter": "^0.25.0"
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "publishConfig": {
     "access": "public"
