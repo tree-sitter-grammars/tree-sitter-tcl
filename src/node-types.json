@@ -1588,6 +1588,10 @@
     "named": true
   },
   {
+    "type": "then",
+    "named": false
+  },
+  {
     "type": "try",
     "named": false
   },
