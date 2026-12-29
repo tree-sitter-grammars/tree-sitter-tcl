@@ -332,6 +332,7 @@ export default grammar({
     elseif: $ => seq(
       'elseif',
       field('condition', $.expr),
+      optional('then'),
       field('consequence', $._word),
     ),
 
@@ -343,6 +344,7 @@ export default grammar({
     if: $ => seq(
       'if',
       field('condition', $.expr),
+      optional('then'),
       field('consequence', $._word),
       repeat(field('alternative', $.elseif)),
       optional(field('alternative', $.else)),

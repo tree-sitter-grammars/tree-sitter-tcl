@@ -58,3 +58,73 @@ if {1} {
     (expr
       (number))
     (braced_word)))
+
+================================================================================
+Optional then keyword
+================================================================================
+
+if {$a == 0} then {
+  puts a
+}
+
+if {$a} {puts a} elseif {$b} then {puts b}
+
+if {$a} then {puts a} else {puts b}
+puts then
+then x
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if
+    condition: (expr
+      (binop_expr
+        (variable_substitution
+          (id))
+        (number)))
+    consequence: (braced_word
+      (command
+        name: (simple_word)
+        arguments: (word_list
+          (simple_word)))))
+  (if
+    condition: (expr
+      (variable_substitution
+        (id)))
+    consequence: (braced_word
+      (command
+        name: (simple_word)
+        arguments: (word_list
+          (simple_word))))
+    alternative: (elseif
+      condition: (expr
+        (variable_substitution
+          (id)))
+      consequence: (braced_word
+        (command
+          name: (simple_word)
+          arguments: (word_list
+            (simple_word))))))
+  (if
+    condition: (expr
+      (variable_substitution
+        (id)))
+    consequence: (braced_word
+      (command
+        name: (simple_word)
+        arguments: (word_list
+          (simple_word))))
+    alternative: (else
+      consequence: (braced_word
+        (command
+          name: (simple_word)
+          arguments: (word_list
+            (simple_word))))))
+  (command
+    name: (simple_word)
+    arguments: (word_list
+      (simple_word)))
+  (command
+    name: (simple_word)
+    arguments: (word_list
+      (simple_word))))
